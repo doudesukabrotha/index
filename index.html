@@ -72,7 +72,8 @@
     font-weight: 800; letter-spacing: -0.022em; text-wrap: balance;
   }
   .lead { font-size: 1.1875rem; line-height: 1.5; color: #d5e6ed; max-width: 34em; }
-  .stripes { display: grid; gap: 15px; margin: 62px 0 66px var(--gutter); }
+  /* the slant rises with the width, so the room around the stripes does too */
+  .stripes { display: grid; gap: 15px; margin: calc(12.2vw + 14px) 0 calc(12.2vw + 20px) var(--gutter); }
   .stripes i {
     display: block; height: 22px; background: var(--stripe); transform: skewY(var(--slant));
     animation: slide 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
