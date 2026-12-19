@@ -5,64 +5,145 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Index — Privacy &amp; Support</title>
 <meta name="description" content="Privacy policy and support for Index, an RSS reader for iPhone and iPad.">
+<meta name="theme-color" content="#012632">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20stop-color=%22%2314384a%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%230b2430%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x=%22.75%22%20y=%22.75%22%20width=%2262.5%22%20height=%2262.5%22%20rx=%2215%22%20fill=%22url(%23g)%22%20stroke=%22%2383caee%22%20stroke-opacity=%22.35%22%20stroke-width=%221.5%22/%3E%3Cg%20fill=%22%2383caee%22%3E%3Cpath%20d=%22M15%2021.7%2048.6%2013.5v4.7L15%2026.4Z%22%20opacity=%221%22/%3E%3Cpath%20d=%22M15%2029.5%2048.6%2021.3v4.7L15%2034.2Z%22%20opacity=%220.88%22/%3E%3Cpath%20d=%22M15%2037.3%2048.6%2029.1v4.7L15%2042.0Z%22%20opacity=%220.76%22/%3E%3Cpath%20d=%22M15%2045.1%2048.6%2036.9v4.7L15%2049.8Z%22%20opacity=%220.64%22/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
+    color-scheme: light dark;
+    --ink: #012632;
+    --stripe: #83caee;
     --bg: #f5f9fa;
     --fg: #0f1d21;
     --muted: #46575d;
-    --accent: #012632;
-    --highlight: #74cfee;
     --link: #004258;
-    --rule: #012632;
+    --line: #cfdde2;
+    --panel: #e2f0f6;
+    --card: #ffffff;
+    --slant: -13.64deg;
+    --gutter: clamp(20px, 5vw, 56px);
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #12181a;
       --fg: #e8f0f3;
       --muted: #a6b7bc;
-      --accent: #74cfee;
-      --highlight: #74cfee;
-      --link: #7fc3da;
-      --rule: #e8f0f3;
+      --link: #8fd0ea;
+      --line: #2c383c;
+      --panel: #0b2129;
+      --card: #1a2326;
     }
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--fg);
-    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font: 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
-  .masthead { background: #012632; color: #f5f9fa; }
-  .masthead div { max-width: 680px; margin: 0 auto; padding: 40px 20px 28px; }
-  h1 { font-size: 38px; line-height: 1.05; margin: 0 0 6px; font-weight: 800; letter-spacing: -1px; }
-  .by { color: #74cfee; margin: 0; font-weight: 600; }
-  nav { margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding-inline: var(--gutter); }
+  p { margin: 0 0 12px; text-wrap: pretty; }
+  p:last-child { margin-bottom: 0; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--stripe); outline-offset: 3px; border-radius: 6px; }
+
+  .masthead { background: var(--ink); color: #f5f9fa; }
+  .masthead .wrap {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 18px 24px; padding-block: 22px;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand svg { width: 54px; height: 54px; flex: none; }
+  .brand strong { display: block; font-size: 1.375rem; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
+  .brand span { color: #a9c9d6; font-size: 0.9375rem; }
+  nav { display: flex; gap: 10px; }
   nav a {
-    color: #f5f9fa; text-decoration: none; font-weight: 600;
-    border: 2px solid #f5f9fa; border-radius: 999px; padding: 5px 16px;
+    color: #f5f9fa; text-decoration: none; font-weight: 600; font-size: 0.9375rem; white-space: nowrap;
+    background: rgb(131 202 238 / 0.16); border-radius: 999px; padding: 8px 16px;
   }
-  nav a:hover, nav a:focus-visible { background: #74cfee; color: #012632; border-color: #74cfee; }
-  main { max-width: 680px; margin: 0 auto; padding: 8px 20px 64px; }
-  h2 { font-size: 26px; margin: 44px 0 4px; font-weight: 800; letter-spacing: -0.5px; }
-  h3 { font-size: 18px; margin: 28px 0 6px; }
-  .updated { color: var(--muted); font-size: 15px; margin: 0 0 16px; }
-  p, li { margin: 0 0 12px; }
-  ul { padding-left: 22px; }
-  a { color: var(--link); }
-  .summary {
-    border-left: 4px solid var(--accent);
-    padding: 12px 16px; margin: 16px 0 8px;
-    background: color-mix(in srgb, var(--highlight) 22%, transparent);
+  nav a:hover { background: var(--stripe); color: var(--ink); }
+
+  .hero { position: relative; overflow: hidden; margin-top: -1px; background: var(--ink); color: #f5f9fa; }
+  .hero .text { position: relative; padding-block: 28px 8px; }
+  h1 { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--stripe); letter-spacing: -0.01em; }
+  .updated { color: #a9c9d6; font-size: 0.9375rem; }
+  .promise {
+    margin: 26px 0 18px; font-size: clamp(2rem, 1.2rem + 3.2vw, 3.375rem); line-height: 1.08;
+    font-weight: 800; letter-spacing: -0.022em; text-wrap: balance;
   }
-  footer { margin-top: 56px; color: var(--muted); font-size: 15px; }
+  .lead { font-size: 1.1875rem; line-height: 1.5; color: #d5e6ed; max-width: 34em; }
+  .stripes { display: grid; gap: 15px; margin: 62px 0 66px var(--gutter); }
+  .stripes i {
+    display: block; height: 22px; background: var(--stripe); transform: skewY(var(--slant));
+    animation: slide 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .stripes i:nth-child(2) { opacity: 0.86; animation-delay: 0.07s; }
+  .stripes i:nth-child(3) { opacity: 0.72; animation-delay: 0.14s; }
+  .stripes i:nth-child(4) { opacity: 0.58; animation-delay: 0.21s; }
+  @keyframes slide { from { translate: 100% 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .stripes i { animation: none; }
+  }
+
+  .entries { padding-block: 20px 72px; }
+  .entry { padding-block: 26px; border-top: 1px solid var(--line); }
+  .entry:first-child { border-top: 0; }
+  h3 { margin: 0 0 8px; font-size: 1.25rem; line-height: 1.25; font-weight: 750; letter-spacing: -0.015em; text-wrap: balance; }
+  .entry > div { max-width: 40em; }
+
+  figure { margin: 14px 0 22px; padding: 22px 22px 16px; background: var(--panel); border-radius: 18px; }
+  figure svg { display: block; width: 100%; height: auto; }
+  figcaption { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; font-size: 0.9375rem; font-weight: 600; }
+  figcaption span:last-child { text-align: right; }
+  .d-case { fill: var(--ink); stroke: #5f93ad; stroke-width: 2; }
+  .d-bar { fill: var(--stripe); }
+  .d-page { fill: var(--card); stroke: var(--line); }
+  .d-mark { fill: var(--muted); opacity: 0.4; }
+  .d-link { stroke: var(--link); stroke-width: 3; stroke-linecap: round; fill: none; }
+
+  .support { background: var(--panel); }
+  .support .wrap { padding-block: 64px 72px; }
+  h2 { margin: 0 0 14px; font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem); line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; }
+  .contact { max-width: 44em; }
+  .contact p:first-child { font-size: 1.1875rem; line-height: 1.55; }
+  .contact a { font-weight: 650; overflow-wrap: anywhere; }
+  .support h3 { margin: 44px 0 14px; }
+  .tips { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 48px; }
+  .tips li { position: relative; padding: 16px 0 16px 34px; border-top: 1px solid color-mix(in srgb, var(--link) 22%, transparent); }
+  .tips li::before {
+    content: ""; position: absolute; left: 0; top: 26px; width: 18px; height: 6px;
+    background: var(--link); transform: skewY(var(--slant));
+  }
+
+  footer { color: var(--muted); font-size: 0.9375rem; padding-block: 26px; }
+
+  @media (min-width: 860px) {
+    .hero .text { padding-block: 52px 92px; }
+    .hero .text > * { max-width: 60%; }
+    .stripes {
+      position: absolute; inset: 0 0 0 auto; width: 33%; margin: 0;
+      align-content: center; gap: 29px;
+    }
+    .stripes i { height: 43px; }
+    .entries { padding-block: 36px 96px; }
+    .entry { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 48px; padding-block: 34px; }
+    .tips { grid-template-columns: 1fr 1fr; }
+  }
+  @media print {
+    .masthead, .hero, .support { background: none; color: #000; }
+    .stripes, nav, figure { display: none; }
+    h1, .updated, .lead, .brand span { color: #000; }
+  }
 </style>
 </head>
 <body>
 <header class="masthead">
-  <div>
-    <h1>Index</h1>
-    <p class="by">RSS Reader · by DoudesukaBrotha</p>
+  <div class="wrap">
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 64 64"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#14384a"/><stop offset="1" stop-color="#0b2430"/></linearGradient></defs><rect x=".75" y=".75" width="62.5" height="62.5" rx="15" fill="url(#g)" stroke="#83caee" stroke-opacity=".35" stroke-width="1.5"/><g fill="#83caee"><path d="M15 21.7 48.6 13.5v4.7L15 26.4Z" opacity="1"/><path d="M15 29.5 48.6 21.3v4.7L15 34.2Z" opacity="0.88"/><path d="M15 37.3 48.6 29.1v4.7L15 42.0Z" opacity="0.76"/><path d="M15 45.1 48.6 36.9v4.7L15 49.8Z" opacity="0.64"/></g></svg>
+      <div><strong>Index</strong><span>RSS Reader · by DoudesukaBrotha</span></div>
+    </div>
     <nav>
       <a href="#privacy">Privacy Policy</a>
       <a href="#support">Support</a>
@@ -71,56 +152,97 @@
 </header>
 <main>
   <section id="privacy">
-    <h2>Privacy Policy</h2>
-    <p class="updated">Effective November 28, 2026</p>
-
-    <p class="summary">Index does not collect, sell or share any personal data, and it does not track you. Your library stays on your devices. To show you the news, Index connects directly to the websites you choose to follow.</p>
-
-    <h3>Your library</h3>
-    <p>The sources and categories you follow, the articles Index downloads, what you have read, your saved articles, your reading position and your settings are stored only inside the app on your device. They are removed when you delete the app.</p>
-
-    <h3>Connections to the websites you follow</h3>
-    <p>Index downloads feeds, article text, images and site icons directly from the publishers of the sources you follow or add. Like any app or browser that opens a website, these requests reveal your device's IP address and the address being requested to that website, which handles them under its own privacy policy. Index does not send these requests through any server of ours.</p>
-    <p>When you open an article's original page inside Index, the page is loaded in a private browsing session: cookies and website data from that session are not kept by Index after you close the app. If you choose <em>Open in Safari</em>, the page opens in Safari under Safari's settings.</p>
-
-    <h3>Suggested sources</h3>
-    <p>Suggestions come from a list built into the app. Your category names and choices are never sent anywhere to find them.</p>
-
-    <h3>Importing and exporting your sources</h3>
-    <p>If you import an OPML file, Index reads only the file you pick. If you export your sources, Index creates an OPML file and you decide where it goes, for example the Files app, AirDrop or Mail. Index does not keep a copy anywhere else.</p>
-
-    <h3>No accounts, analytics or advertising</h3>
-    <p>Index has no sign-in, no analytics, no advertising and no third-party tracking.</p>
-
-    <h3>Contacting us</h3>
-    <p>If you send feedback by email or through TestFlight, we receive only what you choose to include, and we use it only to reply and improve the app.</p>
-
-    <h3>Children</h3>
-    <p>Index does not knowingly collect information from anyone, including children.</p>
-
-    <h3>Changes</h3>
-    <p>If this policy changes, the updated version will be published on this page with a new effective date.</p>
+    <div class="hero">
+      <div class="wrap text">
+        <h1>Privacy Policy</h1>
+        <p class="updated">Effective November 28, 2026</p>
+        <p class="promise">Index does not collect, sell or share any personal data, and it does not track you.</p>
+        <p class="lead">Your library stays on your devices. To show you the news, Index connects directly to the websites you choose to follow.</p>
+      </div>
+      <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="wrap entries">
+      <div class="entry">
+        <h3>Your library</h3>
+        <div>
+        <p>The sources and categories you follow, the articles Index downloads, what you have read, your saved articles, your reading position and your settings are stored only inside the app on your device. They are removed when you delete the app.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <h3>Connections to the websites you follow</h3>
+        <div>
+        <figure>
+          <svg viewBox="0 0 560 190" aria-hidden="true">
+            <path class="d-link" d="M112 95 396 29M112 95H396M112 95 396 161"/>
+            <rect class="d-case" x="2" y="10" width="94" height="170" rx="20"/><path class="d-bar" d="M22 76 76 62.9v9L22 85Z" opacity="1"/><path class="d-bar" d="M22 91 76 77.9v9L22 100Z" opacity="0.86"/><path class="d-bar" d="M22 106 76 92.9v9L22 115Z" opacity="0.72"/><path class="d-bar" d="M22 121 76 107.9v9L22 130Z" opacity="0.58"/>
+            <rect class="d-page" x="408" y="4" width="150" height="50" rx="9"/><rect class="d-mark" x="420" y="17" width="24" height="24" rx="5"/><rect class="d-mark" x="454" y="18" width="88" height="7" rx="3.5"/><rect class="d-mark" x="454" y="33" width="60" height="7" rx="3.5"/><rect class="d-page" x="408" y="70" width="150" height="50" rx="9"/><rect class="d-mark" x="420" y="83" width="24" height="24" rx="5"/><rect class="d-mark" x="454" y="84" width="88" height="7" rx="3.5"/><rect class="d-mark" x="454" y="99" width="60" height="7" rx="3.5"/><rect class="d-page" x="408" y="136" width="150" height="50" rx="9"/><rect class="d-mark" x="420" y="149" width="24" height="24" rx="5"/><rect class="d-mark" x="454" y="150" width="88" height="7" rx="3.5"/><rect class="d-mark" x="454" y="165" width="60" height="7" rx="3.5"/>
+          </svg>
+          <figcaption><span>Your device</span><span>The websites you follow</span></figcaption>
+        </figure>
+        <p>Index downloads feeds, article text, images and site icons directly from the publishers of the sources you follow or add. Like any app or browser that opens a website, these requests reveal your device's IP address and the address being requested to that website, which handles them under its own privacy policy. Index does not send these requests through any server of ours.</p>
+        <p>When you open an article's original page inside Index, the page is loaded in a private browsing session: cookies and website data from that session are not kept by Index after you close the app. If you choose <em>Open in Safari</em>, the page opens in Safari under Safari's settings.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <h3>Suggested sources</h3>
+        <div>
+        <p>Suggestions come from a list built into the app. Your category names and choices are never sent anywhere to find them.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <h3>Importing and exporting your sources</h3>
+        <div>
+        <p>If you import an OPML file, Index reads only the file you pick. If you export your sources, Index creates an OPML file and you decide where it goes, for example the Files app, AirDrop or Mail. Index does not keep a copy anywhere else.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <h3>No accounts, analytics or advertising</h3>
+        <div>
+        <p>Index has no sign-in, no analytics, no advertising and no third-party tracking.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <h3>Contacting us</h3>
+        <div>
+        <p>If you send feedback by email or through TestFlight, we receive only what you choose to include, and we use it only to reply and improve the app.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <h3>Children</h3>
+        <div>
+        <p>Index does not knowingly collect information from anyone, including children.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <h3>Changes</h3>
+        <div>
+        <p>If this policy changes, the updated version will be published on this page with a new effective date.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section id="support">
-    <h2>Support</h2>
-    <p>Questions, problems or ideas? Write to <a href="mailto:doudesukabrotha@gmail.com">doudesukabrotha@gmail.com</a>. If you are testing Index through TestFlight, you can also take a screenshot and send it as feedback.</p>
+  <section id="support" class="support">
+    <div class="wrap">
+      <h2>Support</h2>
+      <div class="contact">
+      <p>Questions, problems or ideas? Write to <a href="mailto:doudesukabrotha@gmail.com">doudesukabrotha@gmail.com</a>. If you are testing Index through TestFlight, you can also take a screenshot and send it as feedback.</p>
     <p>Please include your device model, iOS version and Index version (shown in the App Store or TestFlight).</p>
-
-    <h3>Tips</h3>
-    <ul>
+      </div>
+      <h3>Tips</h3>
+      <ul class="tips">
       <li>To follow a site, type its address in <em>Add feed</em>. A name without a domain, like “macstories”, is looked up as macstories.com. If a site ends differently, such as .co.uk or .it, type the full address.</li>
       <li>Each category suggests sources from Index's own list. Open the category menu, choose <em>Manage library</em>, and tap + next to a suggestion.</li>
       <li>In a list, swipe right to save an article and left to mark it as read. <em>Unread only</em> in the category menu hides what you have already read.</li>
       <li>Swipe left on an article to open the publisher's page, and right to go back to the list.</li>
       <li>Index removes unsaved articles after 3 days by default. Change this in Settings → Article retention. Saved articles are always kept.</li>
       <li>Coming from another RSS reader? Export your subscriptions as an OPML file there, then choose <em>Import OPML…</em> in Settings → Library. <em>Export OPML</em> does the opposite.</li>
-    </ul>
+      </ul>
+    </div>
   </section>
-
-  <footer>
-    <p>© 2026 DoudesukaBrotha</p>
-  </footer>
 </main>
+<footer>
+  <div class="wrap">© 2026 DoudesukaBrotha</div>
+</footer>
 </body>
 </html>
