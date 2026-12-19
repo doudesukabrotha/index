@@ -65,13 +65,16 @@
 
   .hero { position: relative; overflow: hidden; margin-top: -1px; background: var(--ink); color: #f5f9fa; }
   .hero .text { position: relative; padding-block: 28px 8px; }
-  h1 { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--stripe); letter-spacing: -0.01em; }
-  .updated { color: #a9c9d6; font-size: 0.9375rem; }
-  .promise {
-    margin: 26px 0 18px; font-size: clamp(2rem, 1.2rem + 3.2vw, 3.375rem); line-height: 1.08;
-    font-weight: 800; letter-spacing: -0.022em; text-wrap: balance;
+  h1 {
+    margin: 0 0 24px; font-size: clamp(2.125rem, 1.3rem + 3.2vw, 3.25rem); line-height: 1.08;
+    font-weight: 800; letter-spacing: -0.022em;
   }
-  .lead { font-size: 1.1875rem; line-height: 1.5; color: #d5e6ed; max-width: 34em; }
+  h1 span { display: block; text-wrap: balance; }
+  .promise {
+    margin: 0 0 14px; font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem); line-height: 1.35;
+    font-weight: 650; letter-spacing: -0.012em; color: var(--stripe); text-wrap: balance; max-width: 29em;
+  }
+  .lead { color: #d5e6ed; max-width: 34em; }
   /* the slant rises with the width, so the room around the stripes does too */
   .stripes { display: grid; gap: 15px; margin: calc(12.2vw + 14px) 0 calc(12.2vw + 20px) var(--gutter); }
   .stripes i {
@@ -87,9 +90,10 @@
     .stripes i { animation: none; }
   }
 
-  .entries { padding-block: 20px 72px; }
+  .entries { padding-block: 52px 72px; }
+  .entries h2 { margin-bottom: 6px; }
+  .updated { color: var(--muted); margin-bottom: 26px; }
   .entry { padding-block: 26px; border-top: 1px solid var(--line); }
-  .entry:first-child { border-top: 0; }
   h3 { margin: 0 0 8px; font-size: 1.25rem; line-height: 1.25; font-weight: 750; letter-spacing: -0.015em; text-wrap: balance; }
   .entry > div { max-width: 40em; }
 
@@ -121,20 +125,21 @@
 
   @media (min-width: 860px) {
     .hero .text { padding-block: 52px 92px; }
-    .hero .text > * { max-width: 60%; }
+    .hero .text > * { max-width: 62%; }
     .stripes {
       position: absolute; inset: 0 0 0 auto; width: 33%; margin: 0;
       align-content: center; gap: 29px;
     }
     .stripes i { height: 43px; }
-    .entries { padding-block: 36px 96px; }
+    .entries { padding-block: 68px 96px; }
+    .updated { margin-bottom: 34px; }
     .entry { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 48px; padding-block: 34px; }
     .tips { grid-template-columns: 1fr 1fr; }
   }
   @media print {
     .masthead, .hero, .support { background: none; color: #000; }
     .stripes, nav, figure { display: none; }
-    h1, .updated, .lead, .brand span { color: #000; }
+    h1, .promise, .lead, .brand span { color: #000; }
   }
 </style>
 </head>
@@ -152,17 +157,18 @@
   </div>
 </header>
 <main>
-  <section id="privacy">
     <div class="hero">
       <div class="wrap text">
-        <h1>Privacy Policy</h1>
-        <p class="updated">Effective November 28, 2026</p>
+        <h1><span>A simple RSS reader.</span> <span>Nothing more, nothing less.</span> <span>For free.</span></h1>
         <p class="promise">Index does not collect, sell or share any personal data, and it does not track you.</p>
         <p class="lead">Your library stays on your devices. To show you the news, Index connects directly to the websites you choose to follow.</p>
       </div>
       <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </div>
+  <section id="privacy">
     <div class="wrap entries">
+      <h2>Privacy Policy</h2>
+      <p class="updated">Effective November 28, 2026</p>
       <div class="entry">
         <h3>Your library</h3>
         <div>
